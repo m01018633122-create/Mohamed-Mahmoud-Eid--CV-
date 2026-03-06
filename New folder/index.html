@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Mohamed Mahmoud Eid | Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+:root{
+--bg:linear-gradient(135deg,#f9fbff,#eef4ff);
+--card:rgba(255,255,255,0.9);
+--text:#1e293b;
+--primary:#2563eb;
+--accent:#f59e0b;
+--soft:#e0ecff;
+--shadow:0 15px 40px rgba(0,0,0,.08);
+}
+
+body.dark{
+--bg:linear-gradient(135deg,#0f172a,#1e293b);
+--card:rgba(30,41,59,0.9);
+--text:#f1f5f9;
+--primary:#38bdf8;
+--accent:#fb923c;
+--soft:#334155;
+--shadow:0 15px 40px rgba(0,0,0,.5);
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:var(--bg);
+color:var(--text);
+transition:.4s;
+}
+
+/* NAVBAR */
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 60px;
+background:var(--card);
+box-shadow:var(--shadow);
+position:sticky;
+top:0;
+z-index:100;
+}
+
+.logo{
+font-weight:700;
+font-size:20px;
+color:var(--primary);
+}
+
+.nav-links a{
+margin:0 15px;
+text-decoration:none;
+color:var(--text);
+font-weight:500;
+}
+
+.nav-links a:hover{
+color:var(--primary);
+}
+
+.nav-right{
+display:flex;
+align-items:center;
+gap:15px;
+}
+
+.toggle-btn{
+padding:8px 16px;
+border-radius:20px;
+border:none;
+cursor:pointer;
+background:var(--primary);
+color:white;
+}
+
+.phone-btn{
+background:var(--accent);
+color:white;
+padding:8px 18px;
+border-radius:25px;
+text-decoration:none;
+}
+
+/* MAIN CARD */
+
+.container{
+display:flex;
+justify-content:center;
+padding:60px 20px;
+}
+
+.profile-card{
+background:var(--card);
+width:90%;
+max-width:1100px;
+border-radius:30px;
+padding:50px;
+box-shadow:var(--shadow);
+display:flex;
+flex-wrap:wrap;
+gap:50px;
+}
+
+.profile-left{
+flex:1;
+text-align:center;
+}
+
+.profile-left img{
+width:260px;
+border-radius:20px;
+box-shadow:0 20px 40px rgba(0,0,0,.2);
+}
+
+.profile-left h1{
+margin-top:20px;
+font-size:28px;
+}
+
+.profile-left span{
+display:inline-block;
+margin-top:10px;
+padding:6px 16px;
+background:var(--primary);
+color:white;
+border-radius:20px;
+font-size:14px;
+}
+
+.cv-btn{
+display:inline-block;
+margin-top:15px;
+padding:10px 20px;
+background:var(--primary);
+color:white;
+border-radius:25px;
+text-decoration:none;
+}
+
+.socials{
+margin-top:20px;
+}
+
+.socials a{
+font-size:22px;
+margin:0 10px;
+color:var(--primary);
+}
+
+/* INFO BOX */
+
+.profile-right{
+flex:1.5;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+}
+
+.info-box{
+background:var(--soft);
+padding:20px;
+border-radius:20px;
+}
+
+.info-box h4{
+display:flex;
+align-items:center;
+gap:8px;
+color:var(--primary);
+margin-bottom:5px;
+}
+
+/* SECTIONS */
+
+.section{
+margin-top:50px;
+width:100%;
+}
+
+.section h2{
+color:var(--primary);
+margin-bottom:15px;
+}
+
+/* SKILLS */
+
+.progress{
+background:#dbeafe;
+height:8px;
+border-radius:20px;
+margin-bottom:15px;
+overflow:hidden;
+}
+
+.progress div{
+height:8px;
+background:var(--primary);
+}
+
+/* WORK */
+
+.projects{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.project-card{
+background:var(--soft);
+padding:20px;
+border-radius:20px;
+}
+
+/* WHATSAPP */
+
+.whatsapp{
+position:fixed;
+bottom:25px;
+right:25px;
+background:#25D366;
+color:white;
+font-size:24px;
+padding:14px;
+border-radius:50%;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.profile-card{
+flex-direction:column;
+}
+
+.navbar{
+flex-direction:column;
+gap:10px;
+padding:20px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+
+<div class="logo">💼 Mohamed Mahmoud Eid</div>
+
+<div class="nav-links">
+<a href="#profile">Profile</a>
+<a href="#skills">Skills</a>
+<a href="#experience">Experience</a>
+<a href="#education">Education</a>
+</div>
+
+<div class="nav-right">
+
+<button class="toggle-btn" onclick="toggleTheme()">
+<i id="themeIcon" class="fa-solid fa-moon"></i>
+</button>
+
+<a href="tel:01145624857" class="phone-btn">
+<i class="fa-solid fa-phone"></i>
+</a>
+
+</div>
+
+</div>
+
+<div class="container" id="profile">
+
+<div class="profile-card">
+
+<div class="profile-left">
+
+<img src="mohamed.jpg.jpeg" alt="Mohameda Mahmoud profile picture">
+
+<h1>Mohamed Mahmoud Eid</h1>
+
+<span>Internal Auditor</span>
+
+<a href="Mohamed_Mahmoud_Eid_CV.pdf" download class="cv-btn">
+<i class="fa-solid fa-download"></i> Download CV
+</a>
+
+<div class="socials">
+<a href="#"><i class="fa-brands fa-linkedin"></i></a>
+<a href="#"><i class="fa-solid fa-envelope"></i></a>
+</div>
+
+</div>
+
+<div class="profile-right">
+
+<div class="info-box">
+<h4><i class="fa-solid fa-phone"></i> Phone</h4>
+<p>01018633122</p>
+</div>
+
+<div class="info-box">
+<h4><i class="fa-solid fa-envelope"></i> Email</h4>
+<p>m87437445@gmail.com</p>
+</div>
+
+<div class="info-box">
+<h4><i class="fa-solid fa-location-dot"></i> Location</h4>
+<p>Cairo, Egypt</p>
+</div>
+
+<div class="info-box">
+<h4><i class="fa-solid fa-graduation-cap"></i> University</h4>
+<p>Al Azhar University – Cairo</p>
+</div>
+
+</div>
+
+<div class="section">
+
+<h2>Professional Summary</h2>
+
+<p>
+Dynamic Internal Auditor with expertise from Grand Rotana Hotel Resort & Spa, adept at streamlining audit processes and enhancing compliance frameworks. Proven ability in data analytics and effective communication, driving informed decision-making and fostering strong relationships with stakeholders. Committed to upholding ethical standards while delivering actionable control recommendations.
+</p>
+
+</div>
+
+<div class="section" id="skills">
+
+<h2>Skills</h2>
+
+<p>Daily Reporting</p>
+<div class="progress"><div style="width:90%"></div></div>
+
+<p>Internal Controls</p>
+<div class="progress"><div style="width:85%"></div></div>
+
+<p>Data Analytics</p>
+<div class="progress"><div style="width:80%"></div></div>
+
+<p>Report Generation</p>
+<div class="progress"><div style="width:85%"></div></div>
+
+<p>Policy Compliance</p>
+<div class="progress"><div style="width:80%"></div></div>
+
+<p>General Ledger Entries</p>
+<div class="progress"><div style="width:85%"></div></div>
+
+<p>Audit Planning</p>
+<div class="progress"><div style="width:80%"></div></div>
+
+<p>Accounting Principles</p>
+<div class="progress"><div style="width:85%"></div></div>
+
+</div>
+
+<div class="section" id="experience">
+
+<h2>Work Experience</h2>
+
+<div class="projects">
+
+<div class="project-card">
+
+<h3>Internal Auditor</h3>
+
+<p><b>Grand Rotana Hotel Resort & Spa – Sharm El Sheikh</b></p>
+
+<p>Oct 2024 – Mar 2025</p>
+
+<ul>
+
+<li>Provided valuable insights to management.</li>
+<li>Evaluated compliance with regulatory requirements.</li>
+<li>Performed internal audits of financial operations.</li>
+<li>Developed risk assessments.</li>
+<li>Investigated discrepancies discovered during auditing.</li>
+<li>Reviewed financial statements for IFRS compliance.</li>
+
+</ul>
+
+</div>
+
+<div class="project-card">
+
+<h3>Relationship Coordinator</h3>
+
+<p><b>Al Nokhba Hospital – Cairo</b></p>
+
+<p>Jan 2024 – Mar 2024</p>
+
+<ul>
+
+<li>Gathered client feedback to improve experience.</li>
+<li>Maintained knowledge of industry trends.</li>
+<li>Collaborated with teams to improve service quality.</li>
+
+</ul>
+
+</div>
+
+<div class="project-card">
+
+<h3>Accountant</h3>
+
+<p><b>Accounting Consultant Office – Cairo</b></p>
+
+<p>Feb 2023 – Jan 2024</p>
+
+<ul>
+
+<li>Handled daily accounting processes.</li>
+<li>Prepared financial documents.</li>
+<li>Maintained financial records.</li>
+<li>Reconciled accounts and reviewed expenses.</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="section" id="education">
+
+<h2>Education</h2>
+
+<p>
+Bachelor of Accountancy – Accounting<br>
+Al Azhar University – Cairo, Egypt<br>
+09.2022
+</p>
+
+</div>
+
+<div class="section">
+
+<h2>Languages</h2>
+
+<p><b>Arabic:</b> Native Language</p>
+
+<p><b>English:</b> Upper Intermediate (B2)</p>
+
+</div>
+
+</div>
+
+</div>
+
+<a href="https://wa.me/201018633122" class="whatsapp">
+<i class="fa-brands fa-whatsapp"></i>
+</a>
+
+<script>
+
+function toggleTheme(){
+
+document.body.classList.toggle("dark")
+
+let icon = document.getElementById("themeIcon")
+
+if(document.body.classList.contains("dark")){
+icon.className="fa-solid fa-sun"
+}else{
+icon.className="fa-solid fa-moon"
+}
+
+}
+
+</script>
+
+</body>
+</html>
